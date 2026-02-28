@@ -1,8 +1,11 @@
 import "@styles/index.css";
 import "@styles/animations.css";
 
-// Delegar al nuevo core/app bootstrap que realiza el arranque en dos pasos
+
 import app from './core/app.js';
+
+
+// authModal;
 
 app.bootstrap().catch((err) => {
   console.error('Error al iniciar la app:', err);

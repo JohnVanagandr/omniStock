@@ -1,3 +1,13 @@
+import { useProducts } from '../hooks/useProducts';
+
 export default async function render() {
-  return `<main><h1>Tienda</h1><p>Listado de productos (mock)</p><a href="/">Inicio</a></main>`;
+  const { loadAll } = useProducts();
+  const productos = await loadAll();
+  return `
+    <h1>Tienda</h1>
+    <ul>
+      ${productos.map(p => `<li>${p.name} - $${p.price}</li>`).join('')}
+    </ul>
+    <a href="/">Inicio</a>
+  `;
 }

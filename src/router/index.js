@@ -32,13 +32,13 @@ class Router {
 
     // lazy load page
     const mod = await route.loader();
-    const el = this.rootEl;
-    if (mod && mod.default) {
-      // allow page to render into el
-      el.innerHTML = '';
+    // Solo actualiza el contenido de #productsGrid
+    const grid = document.getElementById('productsGrid');
+    if (mod && mod.default && grid) {
+      grid.innerHTML = '';
       const node = await mod.default();
-      if (typeof node === 'string') el.innerHTML = node;
-      else if (node instanceof Node) el.appendChild(node);
+      if (typeof node === 'string') grid.innerHTML = node;
+      else if (node instanceof Node) grid.appendChild(node);
     }
   }
 
