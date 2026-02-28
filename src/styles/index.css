@@ -1,0 +1,6 @@
+/* Aggregator CSS to satisfy @styles imports */
+@import '../style.css';
+@import '../home.css';
+
+/* Small default rules to avoid flash */
+html,body,#app{height:100%;margin:0;padding:0}

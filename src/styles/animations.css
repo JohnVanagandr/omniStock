@@ -1,0 +1,3 @@
+/* placeholder for animations used across the app */
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+.fade-in { animation: fadeIn .3s ease both }
